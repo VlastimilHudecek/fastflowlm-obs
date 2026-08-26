@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<services>
+  <!--
+    Upstream: https://github.com/ROCm/FastFlowLM
+
+    All services are manual: run "osc service manualrun" after changing
+    revision/version, then commit the generated tarball + metadata.
+
+    Release workflow:
+      1. Set param revision to the upstream tag (e.g. v1.0.2) and param
+         version to match without the leading v (e.g. 1.0.2); bump
+         Version: in the .spec and add a .changes entry.
+      2. If tokenizers-cpp's rust/Cargo.toml dependencies changed, regenerate
+         Source1 (fastflowlm-cargo-vendor.tar.gz) — see README.md.
+      3. osc service manualrun
+      4. Review generated files, then osc commit
+
+    Proprietary NPU engines/xclbins, Windows blobs, the unused HRX
+    backend, and test-bench data are excluded. Kernels are fetched at
+    install time by fastflowlm-fetch-kernels (OBS TOS).
+  -->
+  <service name="tar_scm" mode="manual">
+    <param name="url">https://github.com/ROCm/FastFlowLM</param>
+    <param name="scm">git</param>
+    <param name="filename">fastflowlm</param>
+    <param name="version">1.0.2</param>
+    <param name="revision">v1.0.2</param>
+    <param name="submodules">enable</param>
+    <param name="exclude">src/lib/xrt</param>
+    <param name="exclude">src/lib/*.dll</param>
+    <param name="exclude">src/lib/*.lib</param>
+    <param name="exclude">src/lib/*.so</param>
+    <param name="exclude">src/lib/hrx</param>
+    <param name="exclude">src/xclbins</param>
+    <param name="exclude">src/tb_files</param>
+    <param name="exclude">.github</param>
+    <param name="exclude">.claude</param>
+  </service>
+
+  <service name="recompress" mode="manual">
+    <param name="compression">gz</param>
+    <param name="file">fastflowlm*.tar</param>
+  </service>
+</services>

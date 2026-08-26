@@ -1,0 +1,13 @@
+# osc internal state — never commit
+.osc/
+
+# Generated source tarballs (regenerate with: osc service manualrun)
+*.tar.gz
+*.tar.zst
+*.obscpio
+*.obsinfo
+_servicedata
+!fastflowlm-cargo-vendor.tar.gz
+
+# tar_scm / local upstream clones — not packaging sources
+/FastFlowLM/

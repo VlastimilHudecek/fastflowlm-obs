@@ -1,0 +1,19 @@
+-------------------------------------------------------------------
+Wed Aug 26 17:10:00 UTC 2026 - Vlastimil Hudeček <vlastimil.hudecek199@gmail.com>
+
+- Own /etc/security/limits.d (filelist check)
+
+-------------------------------------------------------------------
+Wed Aug 26 16:45:00 UTC 2026 - Vlastimil Hudeček <vlastimil.hudecek199@gmail.com>
+
+- BuildRequires pkgconfig(uuid) (xrt public headers include uuid.h)
+
+-------------------------------------------------------------------
+Wed Aug 26 16:00:00 UTC 2026 - Vlastimil Hudeček <vlastimil.hudecek199@gmail.com>
+
+- Initial package fastflowlm 1.0.2 (upstream tag v1.0.2)
+  * Builds the MIT-licensed flm CLI/server against system XRT
+  * Proprietary NPU engines/xclbins are not shipped (OBS TOS);
+    install them with sudo fastflowlm-fetch-kernels
+  * Vendors tokenizers-cpp crates.io deps for offline OBS builds
+  * PAM limits.d drop-in raising memlock (required by XRT)

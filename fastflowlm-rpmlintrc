@@ -1,0 +1,5 @@
+# Wrapper + flm-real split; fetch script pulls proprietary engines later.
+setBadness("no-binary", 0)
+setBadness("devel-file-in-non-devel-package", 0)
+# Empty %{_libdir}/flm / %{_datadir}/flm dirs owned for the fetch script.
+setBadness("dir-or-file-in-usr-lib", 0)
